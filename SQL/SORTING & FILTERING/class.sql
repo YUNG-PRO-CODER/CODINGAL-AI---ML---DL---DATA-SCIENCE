@@ -34,6 +34,7 @@ SELECT * FROM book ORDER BY genre ASC LIMIT 6;
 SELECT * FROM book GROUP by genre;
 
 SELECT genre, COUNT(*) AS genre_top FROM book GROUP BY genre and average rating per genre
+
 SELECT genre, SUM(pages) AS total_pages, AVG(rating) AS avg_rating
 FROM book
 GROUP BY genre;
