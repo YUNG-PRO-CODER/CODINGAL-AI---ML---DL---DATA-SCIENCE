@@ -1,24 +1,42 @@
-CREATE TABLE IF NOT EXISTS rapper(
-    rapper_id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL,
-    genre TEXT NOT NULL,
-    rating REAL NOT NULL,
-    albums INT NOT NULL,
-    debut_year INT NOT NULL
+CREATE TABLE IF NOT EXISTS community_activity (
+    activity_id     INTEGER PRIMARY KEY,
+    activity_name   TEXT    NOT NULL,
+    activity_type   TEXT    NOT NULL,
+    day             TEXT    NOT NULL,
+    participants    INTEGER NOT NULL,
+    duration_mins   INTEGER NOT NULL
 );
 
-INSERT INTO rapper VALUES (1, 'Kendrick Lamar', 'Hip-Hop', 0.8, 6, 2011);
-INSERT INTO rapper VALUES (2, 'Drake', 'Hip-Hop', 9.5, 8, 2009);
-INSERT INTO rapper VALUES (3, 'Travis Scott', 'Trap', 10, 4, 2015);
-INSERT INTO rapper VALUES (5, 'J. Cole', 'Hip-Hop', 0.1, 7, 2011);
-INSERT INTO rapper VALUES (6, '21 Savage', 'Trap', 0, 3, 2016);
-INSERT INTO rapper VALUES (7, 'Kanye West', 'Hip-Hop', 9.6, 11, 2004);
-INSERT INTO rapper VALUES (8, 'Playboi Carti', 'Rage Rap', 10, 3, 2017);
+INSERT INTO community_activity VALUES 
+(1, 'Yoga Class',        'Wellness', 'Monday',    18, 60),
+(2, 'Art Workshop',      'Creative', 'Tuesday',   12, 90),
+(3, 'Chess Club',        'Games',    'Wednesday', 16, 75),
+(4, 'Dance Practice',    'Wellness', 'Thursday',  20, 60),
+(5, 'Coding Club',       'Learning', 'Friday',    14, 90),
+(6, 'Book Circle',       'Learning', 'Saturday',  10, 60),
+(7, 'Painting Club',     'Creative', 'Saturday',  15, 75),
+(8, 'Football Practice', 'Sports',   'Sunday',    22, 90),
+(9, 'Meditation Hour',   'Wellness', 'Sunday',    13, 45);
 
-SELECT * FROM rapper;
+SELECT * FROM community_activity;
 
-SELECT name,rating AS rapper_by_rating FROM rapper ORDER BY rating DESC;
-SELECT name,debut_year FROM rapper ORDER BY debut_year ASC;
+SELECT activity_name, participants FROM community_activity ORDER BY participants ASC;
 
---SELECT name,rating,debut_year FROM 
+SELECT activity_name, participants FROM community_activity ORDER BY participants DESC;
 
+SELECT activity_name, activity_type, participants FROM community_activity ORDER BY activity_type ASC, participants DESC;
+
+SELECT activity_name, participants FROM community_activity ORDER BY participants DESC LIMIT 3;
+
+SELECT activity_name, duration_mins FROM community_activity ORDER BY duration_mins ASC LIMIT 5;
+
+SELECT activity_type, COUNT(*) AS activity_count FROM community_activity GROUP BY activity_type;
+
+SELECT activity_type, SUM(participants) AS total_participants, AVG(duration_mins) AS average_duration_mins
+FROM community_activity
+GROUP BY activity_type;
+
+SELECT activity_type, COUNT(*) AS activity_count FROM community_activity GROUP BY activity_type HAVING COUNT(*) > 2;
+
+SELECT activity_type, AVG(participants) AS average_participants FROM community_activity GROUP BY activity_type
+HAVING AVG(participants) >= 15;
