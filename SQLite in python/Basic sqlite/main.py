@@ -69,4 +69,3 @@ print(kings_teams)
 
 win_margins = pd.read_sql("""SELECT MIN(Win_Margin), MAX(Win_Margin) FROM Match;""", conn)
 print(win_margins)
-
